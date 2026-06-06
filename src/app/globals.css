@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy: #0F2A4A;
+  --teal: #0D9488;
+}
+
+body {
+  @apply bg-slate-50 text-slate-900;
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 3px; }
+
+/* ─── Print / PDF styles ─── */
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+  .print-paper {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+  }
+  @page {
+    margin: 1.5cm 2cm;
+    size: A4;
+  }
+}
+
+/* ─── Difficulty badges ─── */
+.badge-easy   { @apply bg-emerald-100 text-emerald-800 border border-emerald-200; }
+.badge-medium { @apply bg-amber-100 text-amber-800 border border-amber-200; }
+.badge-hard   { @apply bg-red-100 text-red-800 border border-red-200; }
